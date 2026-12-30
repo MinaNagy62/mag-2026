@@ -1,0 +1,133 @@
+@font-face{font-family:Rakkas;src:url(fonts/rakkas-ar.woff2) format("woff2");unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC;font-display:swap}
+@font-face{font-family:Rakkas;src:url(fonts/rakkas-la.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F;font-display:swap}
+@font-face{font-family:Markazi;font-weight:400 700;src:url(fonts/markazi-ar.woff2) format("woff2");unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC;font-display:swap}
+@font-face{font-family:Markazi;font-weight:400 700;src:url(fonts/markazi-la.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F;font-display:swap}
+@font-face{font-family:Ruqaa;src:url(fonts/ruqaa-ar.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Gloock;src:url(fonts/gloock.woff2) format("woff2");font-display:swap}
+
+/* الألوان كلها من ترابيزة عيد ميلادها على النيل */
+:root{
+  --cloth:#b81c3b; --cloth-deep:#7d1029; --table:#14100f; --paper:#fcfbfa; --ink:#1d1718;
+  --muted:#6d6062; --sun:#f6c945; --teal:#176f66; --plum:#56306e; --line:#e3dcdc;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+/* 1rem = عُشر وحدة من عرض الصفحة: الصفحة دايمًا 48rem × 72rem */
+html{overscroll-behavior:none;font-size:10px;height:100%;-webkit-text-size-adjust:100%}
+body{overscroll-behavior:none;height:100%;overflow:hidden;position:fixed;inset:0;background:var(--cloth-deep);color:var(--ink);
+  font-family:Markazi,"Noto Naskh Arabic",Tahoma,serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+
+.desk{position:absolute;inset:0;background:
+  radial-gradient(120% 60% at 18% 8%,rgba(255,150,160,.20),transparent 60%),
+  linear-gradient(112deg,transparent 28%,rgba(60,0,15,.28) 33%,transparent 41%),
+  linear-gradient(68deg,transparent 58%,rgba(60,0,15,.25) 63%,transparent 72%),
+  radial-gradient(90% 80% at 50% 45%,var(--cloth),var(--cloth-deep))}
+#deskPetals,#petals{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#petals{z-index:30}
+
+/* ---------- الكتاب ---------- */
+.stage{position:absolute;inset:0 0 56px;display:grid;place-items:center;overflow:hidden;opacity:0;transition:opacity .8s .2s}
+.ready .stage{opacity:1}
+.book{position:relative;height:72rem;perspective:260rem;transition:transform .85s cubic-bezier(.4,.1,.2,1);touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.book.two{width:96rem}.book.one{width:48rem}
+.leaf{position:absolute;top:0;left:0;width:48rem;height:72rem;transform-origin:100% 50%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+.face{position:absolute;inset:0;background:var(--paper);overflow:hidden;box-shadow:0 1.2rem 3.4rem rgba(40,0,10,.32)}
+.face.back{transform:rotateY(180deg)}
+.face::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:9;background:linear-gradient(to left,rgba(20,8,10,.24),rgba(20,8,10,.05) 5%,transparent 12%)}
+.face.back::after{background:linear-gradient(to right,rgba(20,8,10,.24),rgba(20,8,10,.05) 5%,transparent 12%)}
+.one .face::after{background:linear-gradient(to left,rgba(20,8,10,.12),transparent 5%)}
+.shade{position:absolute;inset:0;z-index:10;pointer-events:none;background:#1a0509;opacity:0}
+
+.pg{position:absolute;inset:0;overflow:hidden;font-size:2.3rem;line-height:1.32;background:var(--paper)}
+.pg img{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;pointer-events:none}
+.full>img:first-child{position:absolute;inset:0}
+.pg h2{font:400 5.6rem/1.12 Rakkas,serif;letter-spacing:0}
+.n{font-family:Gloock,serif;font-weight:400;font-size:.88em;unicode-bidi:isolate;direction:ltr;letter-spacing:.01em}
+.sec{font-weight:700;font-size:2.1rem;color:var(--cloth)}
+.sec+h2{margin-top:1.3rem!important}
+.verse,.pg h2{text-wrap:balance}
+.fig{position:absolute;overflow:hidden;background:#ddd}
+.at{position:absolute}
+.cap{font-size:2rem;line-height:1.25;color:var(--muted)}
+.folio{position:absolute;bottom:1.5rem;font-size:1.7rem;color:var(--muted);left:3rem}
+.back .folio{left:auto;right:3rem}
+.verse{font:400 3.1rem/1.75 Markazi,serif;font-weight:500}
+.ref{display:block;font-size:2rem;font-weight:700;line-height:1.4;margin-top:.4rem}
+.white{color:#fff}
+.scrim-b::before,.scrim-t::before{content:"";position:absolute;inset:auto 0 0;height:58%;z-index:1;background:linear-gradient(to top,rgba(18,8,9,.92),rgba(18,8,9,.66) 45%,transparent)}
+.scrim-t::before{inset:0 0 auto;background:linear-gradient(to bottom,rgba(18,8,9,.85),rgba(18,8,9,.5) 50%,transparent)}
+.full .at{z-index:2}
+
+/* الغلاف */
+.mast{position:absolute;top:3.6rem;left:0;right:0;text-align:center;font:400 11.6rem/1 Gloock,serif;color:var(--cloth);direction:ltr;letter-spacing:-.02em}
+.strip{position:absolute;top:1.4rem;left:3rem;right:3rem;display:flex;justify-content:space-between;font-weight:700;font-size:1.95rem;color:var(--ink)}
+.barcode{background:#fff;padding:.8rem 1rem .5rem;width:12.4rem;text-align:center;font-size:1.7rem;line-height:1.1;font-weight:600;color:var(--ink)}
+.barcode i{display:block;height:3.6rem;margin-bottom:.4rem;background:repeating-linear-gradient(90deg,#000 0 .2rem,#fff .2rem .35rem,#000 .35rem .5rem,#fff .5rem .9rem,#000 .9rem 1.25rem,#fff 1.25rem 1.4rem)}
+
+.cover::before{content:"";position:absolute;inset:auto 0 0;height:32%;z-index:1;background:linear-gradient(to top,rgba(112,8,32,.88),rgba(112,8,32,.45) 55%,transparent)}
+
+/* الفهرس */
+.toc{list-style:none}
+.toc button{display:flex;width:100%;align-items:baseline;gap:1.4rem;text-align:right;padding:.42rem 0;border-bottom:1px solid var(--line);font-size:2.35rem;line-height:1.25}
+.toc b{font:400 2.6rem/1 Rakkas;color:var(--cloth);min-width:3.4rem}
+@media(hover:hover){.toc button:hover{color:var(--cloth)}}
+
+.traits{display:grid;gap:1.25rem}
+.traits h3{font:400 2.9rem/1.2 Rakkas;color:var(--cloth)}
+.traits p{font-size:2.15rem;line-height:1.24}
+.lucky{list-style:none}
+.lucky li{padding:1rem 0;border-top:1px solid rgba(255,255,255,.28);font-size:2.42rem;line-height:1.27}
+.lucky li:first-child{border-top:0}
+
+.faces{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
+.faces div{position:relative;aspect-ratio:1;background:#0003}
+.faces span{position:absolute;bottom:0;right:0;background:var(--sun);color:var(--ink);font-weight:700;font-size:1.7rem;line-height:1;padding:.35rem .6rem}
+
+/* الشمعة */
+.candle{background:#050303;color:#f8e6c8}
+.dark{position:absolute;inset:0 0 15rem;overflow:hidden;cursor:none;touch-action:none}
+.dark .veil{position:absolute;inset:0;background:radial-gradient(circle at var(--x,30%) var(--y,30%),transparent 0,rgba(5,3,3,.25) calc(var(--r,9rem)*.6),#050303 var(--r,9rem));transition:opacity 1.6s}
+.dark.lit .veil,.dark.lit .stick{opacity:0}
+.dark.lit{cursor:auto;touch-action:auto}
+.stick{position:absolute;left:var(--x,30%);top:var(--y,30%);width:3rem;height:11rem;transform:translate(-50%,-1.6rem);transition:opacity .8s;pointer-events:none}
+
+/* التسالي */
+.opt{display:block;width:100%;text-align:right;border:2px solid var(--ink);padding:.9rem 1.5rem;margin-top:1.1rem;font-size:2.4rem;line-height:1.25;background:#fff}
+@media(hover:hover){.opt:hover{background:#fff4d2}}
+.pg .opt.ok{background:var(--teal);border-color:var(--teal);color:#fff}
+.opt.no{opacity:.45;text-decoration:line-through}
+.btn{background:var(--cloth);color:#fff;font-weight:700;font-size:2.4rem;line-height:1.2;padding:1rem 2.4rem}
+@media(hover:hover){.btn:hover{background:var(--cloth-deep)}}
+.signs{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
+.signs button{border:2px solid var(--plum);color:var(--plum);font-weight:700;font-size:2.2rem;line-height:1.2;padding:.75rem 0}
+.signs button[aria-pressed=true]{background:var(--plum);color:#fff}
+.ads{display:grid;grid-template-columns:1fr 1fr;border-top:3px solid var(--ink)}
+.ads p{font-size:2rem;line-height:1.24;padding:1rem 0 1rem 1.4rem;border-bottom:1px solid var(--line)}
+.ads p:nth-child(even){padding:1rem 1.4rem 1rem 0;border-right:1px solid var(--line)}
+.ads b{display:block;color:var(--cloth);font-size:2.15rem}
+
+/* 2027 */
+.lock{position:absolute;inset:0;z-index:4;background:var(--table);color:#fff;text-align:center;padding:12rem 4rem 0;transition:opacity 1.4s,visibility 1.4s}
+.unlocked .lock{opacity:0;visibility:hidden}
+.clock{direction:ltr;display:flex;justify-content:center;gap:1.4rem;margin:3.4rem 0}
+.clock div{width:10.6rem;font:400 7.2rem/1 Rakkas;color:var(--sun);font-variant-numeric:tabular-nums}
+.clock small{display:block;font:600 2.1rem/1.6 Markazi;color:#fff;direction:rtl}
+.frame{position:absolute;background:#fff;border:1px solid var(--line);padding:1rem 1rem 0;box-shadow:0 .5rem 1.4rem rgba(40,0,10,.16)}
+.frame i{display:grid;place-items:center;height:calc(100% - 4.6rem);background:#f1ecec;color:#a5989a;font:400 4.6rem Rakkas}
+.frame p{font:400 2.1rem/4.4rem Ruqaa,Markazi;text-align:center;white-space:nowrap}
+
+/* التحكم */
+.nav{position:absolute;bottom:0;left:0;right:0;height:56px;display:flex;justify-content:center;align-items:center;gap:8px;color:#fff;opacity:0;transition:opacity .8s .5s;z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+.ready .nav{opacity:1}
+.nav button{font-size:19px;font-weight:600;height:44px;padding:0 18px;min-width:92px;line-height:1}
+@media(hover:hover){.nav button:hover{background:rgba(0,0,0,.22)}}
+.nav button:disabled{opacity:.35;cursor:default}
+
+/* الافتتاحية */
+.intro{touch-action:none;position:absolute;inset:0;z-index:25;background:radial-gradient(90% 70% at 50% 42%,#2a2120,var(--table));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 24px 13vh;text-align:center;transition:opacity 1.1s .35s,visibility 1.5s}
+.intro p{font-size:24px;line-height:1.35;margin-bottom:22px;max-width:24em}
+.intro .btn{font-size:24px;padding:13px 34px;position:relative;z-index:31}
+.ready .intro{opacity:0;visibility:hidden;pointer-events:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){.book,.intro,.stage,.nav{transition-duration:.01s;transition-delay:0s}}
