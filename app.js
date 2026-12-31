@@ -67,8 +67,11 @@ function draw(l, i) {
 function place() {
   leaves.forEach((l, i) => {
     draw(l, i);
-    const near = Math.abs(i - t) <= 3;
-    if (near) l.el.querySelectorAll('img[data-src]').forEach(im => { im.src = `photos/${im.dataset.src}.webp`; im.removeAttribute('data-src'); });
+    /* الصور البعيدة بتتقفل عشان ذاكرة الموبايل ما تتمليش */
+    const far = Math.abs(i - t), busy = l.anim || l.drag;
+    if (far <= 3) l.el.querySelectorAll('img:not([src])').forEach(im => { im.src = `photos/${im.dataset.src}.webp`; });
+    else if (far > 5 && !busy) l.el.querySelectorAll('img[src]').forEach(im => im.removeAttribute('src'));
+    l.el.style.display = far <= 3 || busy ? '' : 'none';
     const top = i === t || i === t + 1 || (two && (i === t - 1 || i === t - 2));
     l.el.style.visibility = top || l.anim || l.drag ? '' : 'hidden';
     const shown = i === t || (two && i === t - 1);
